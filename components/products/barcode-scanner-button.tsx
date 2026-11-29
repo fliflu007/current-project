@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { Html5Qrcode } from "html5-qrcode";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -52,56 +53,33 @@ export default function BarcodeScannerButton() {
       return;
     }
 
-    let cancelled = false;
-    async function startCamera() {
-      if (!navigator.mediaDevices?.getUserMedia) {
-        setStatus("Camera not supported");
-        return;
-      }
+    let scanner: Html5Qrcode | null = null;
+    async function startScanner() {
+      const regionId = "barcode-scanner-region";
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: "environment" },
-        });
-        if (cancelled) {
-          stream.getTracks().forEach((t) => t.stop());
-          return;
-        }
-        streamRef.current = stream;
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-          await videoRef.current.play();
-        }
+        scanner = new Html5Qrcode(regionId);
+        await scanner.start(
+          { facingMode: "environment" },
+          { fps: 10, qrbox: { width: 250, height: 250 } },
+          (decodedText) => {
+            if (navigatingRef.current) return;
+            lookup(decodedText);
+          },
+          () => {
+            // ignore per-frame errors
+          },
+        );
         setScanning(true);
-
-        const Detector = (window as any).BarcodeDetector;
-        if (!Detector) {
-          setStatus("Manual entry only (no BarcodeDetector)");
-          return;
-        }
-        const detector = new Detector({ formats: ["ean_13", "ean_8", "code_128", "code_39", "upc_a", "upc_e"] });
-        const loop = async () => {
-          if (cancelled || navigatingRef.current) return;
-          if (videoRef.current && videoRef.current.readyState >= 2) {
-            try {
-              const codes = await detector.detect(videoRef.current);
-              if (codes && codes.length > 0) {
-                await lookup(codes[0].rawValue);
-                return;
-              }
-            } catch {
-              // ignore
-            }
-          }
-          requestAnimationFrame(loop);
-        };
-        requestAnimationFrame(loop);
+        setStatus(null);
       } catch (e) {
         setStatus("Camera permission denied or unavailable");
       }
     }
-    startCamera();
+    startScanner();
     return () => {
-      cancelled = true;
+      if (scanner) {
+        scanner.stop().catch(() => {}).finally(() => scanner?.clear());
+      }
     };
   }, [open]);
 
@@ -140,11 +118,9 @@ export default function BarcodeScannerButton() {
                   <CardContent>
                     <FieldGroup>
                       <Field>
-                        <video
-                          ref={videoRef}
-                          className="h-48 w-full rounded-md bg-black object-cover"
-                          muted
-                          playsInline
+                        <div
+                          id="barcode-scanner-region"
+                          className="h-48 w-full overflow-hidden rounded-md bg-black"
                         />
                       </Field>
                       <Field>
