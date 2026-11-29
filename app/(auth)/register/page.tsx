@@ -91,7 +91,7 @@ export default function Page() {
 
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="w-full bg-background py-6 px-6 space-y-6 rounded-lg shadow-md"
+          className="w-full bg-background py-6 px-6 space-y-6 shadow-md sm:rounded-xl"
         >
           <Field>
             <FieldLabel htmlFor="companyName">Company name:</FieldLabel>
@@ -162,7 +162,7 @@ export default function Page() {
           </Field>
         </form>
 
-        <p className="text-center text-muted-foreground p-4 pb-52">
+        <p className="text-center text-muted-foreground p-4">
           Already have an account?
           <Link
             className="text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"

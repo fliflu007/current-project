@@ -62,7 +62,7 @@ export default function Page() {
 
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="w-full bg-background py-6 px-6 space-y-6 rounded-lg shadow-md"
+          className="w-full bg-background py-6 px-6 space-y-6 shadow-md sm:rounded-xl"
         >
           <Field>
             <FieldLabel htmlFor="email">Email</FieldLabel>
@@ -95,7 +95,7 @@ export default function Page() {
             <Demo />
           </Field>
         </form>
-        <p className="text-center text-muted-foreground p-4 pb-52">
+        <p className="text-center text-muted-foreground p-4">
           Need an account ?{" "}
           <Link
             href="/register"
