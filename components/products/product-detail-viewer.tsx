@@ -31,43 +31,48 @@ export function ProductViewer({
 
   return (
     <div className="">
-      <Tabs className="w-100 block md:hidden">
-        <TabsList>
-          <TabsTrigger
-            onClick={() => {
-              setView("detail");
-            }}
-            value="detail"
-            className="data-active:bg-primary data-active:text-primary-foreground"
-          >
-            Detail
-          </TabsTrigger>
-          <TabsTrigger
-            onClick={() => {
-              setView("inventory");
-            }}
-            value="inventory"
-            className="data-active:bg-primary data-active:text-primary-foreground"
-          >
-            Inventory Movement
-          </TabsTrigger>
-        </TabsList>
-      </Tabs>
+      {/*"hiddent tab"*/}
+      <div className="hidden-tab px-2 py-2">
+        <Tabs className="w-100 block md:hidden">
+          <TabsList>
+            <TabsTrigger
+              onClick={() => {
+                setView("detail");
+              }}
+              value="detail"
+              className="data-active:bg-primary data-active:text-primary-foreground"
+            >
+              Detail
+            </TabsTrigger>
+            <TabsTrigger
+              onClick={() => {
+                setView("inventory");
+              }}
+              value="inventory"
+              className="data-active:bg-primary data-active:text-primary-foreground"
+            >
+              Inventory Movement
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
+      </div>
 
-      <div className="md:flex md:mx-auto md:gap-6 max-w-7xl ">
+      <div className="md:flex md:mx-auto max-w-7xl gap-1 md:items-start overflow-visible">
         <div
           className={cn(
-            "md:flex-1.5",
+            "md:flex-1 shrink-0 min-w-[320px] overflow-visible relative hover:z-20 mr-4",
             isMobile && view !== "detail" && "hidden",
+            isMobile && "sm:w-2/3",
+            isMobile && "sm:mx-auto",
           )}
         >
-          <div className="p-3">
+          <div className="max-w-[340px] px-2 overflow-visible mx-auto">
             <ProductDetails productDetail={productDetail} role={role} />
           </div>
         </div>
         <div
           className={cn(
-            "md:flex-1",
+            "md:flex-[3] min-w-0",
             isMobile && view !== "inventory" && "hidden",
           )}
         >

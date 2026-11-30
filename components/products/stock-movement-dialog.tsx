@@ -112,7 +112,7 @@ export function StockMovementDialog({
           render={
             <Button
               className={cn(
-                "w-full",
+                "w-full transition-transform hover:scale-105",
                 type === "IN"
                   ? "bg-green-500 hover:bg-green-600 text-white border-green-500"
                   : "bg-red-500 hover:bg-red-600 text-white border-red-500",

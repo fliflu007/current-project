@@ -50,7 +50,7 @@ export default function ProductDetails({
   );
   return (
     <div className="flex w-full justify-center md:block md:w-full">
-      <Card className="w-full max-w-sm md:max-w-lg shadow-md bg-gray-50">
+      <Card className="w-full max-w-2xl shadow-md bg-gray-50">
         <CardHeader>
           <CardTitle>
             <div className="font-light"> Product: </div>
@@ -68,12 +68,11 @@ export default function ProductDetails({
             Current stock : <span>{productDetail.data.quantity}</span>
           </p>
           <p className="text-sm font-bold mb-4">
-            Barcode:{" "}
-            <span>{productDetail.data.barcode ?? "No barcode"}</span>
+            Barcode: <span>{productDetail.data.barcode ?? "No barcode"}</span>
           </p>
           {role !== "viewer" && (
             <div className="flex justify-center gap-2">
-              <div className="flex justify-center gap-2">
+              <div className="flex justify-center gap-3">
                 <StockMovementDialog
                   product={{
                     id: productDetail.data.id,
@@ -95,15 +94,14 @@ export default function ProductDetails({
           )}
         </CardContent>
         <div>
-          <div className="px-4">
-            <Carousel className="w-full">
-              <CarouselContent>
-                {/*here change the array make it image */}
+          <div className=" px-4 p-3 overflow-visible">
+            <Carousel className="w-full overflow-visible">
+              <CarouselContent className="overflow-visible">
                 {productDetail.images.map((image, index) => (
-                  <CarouselItem key={image.id}>
-                    <div className="p-1">
-                      <Card>
-                        <CardContent className="p-2">
+                  <CarouselItem key={image.id} className="overflow-visible">
+                    <div className="p-1 overflow-visible">
+                      <Card className="transition-all duration-200 hover:scale-[1.02] relative hover:z-10">
+                        <CardContent className="p-2 ">
                           <div
                             className="relative aspect-square w-full cursor-pointer"
                             onClick={handleImageClick}
@@ -132,9 +130,12 @@ export default function ProductDetails({
               {role === "admin" && (
                 <div>
                   <Link href={`/products/${productDetail.data.id}/edit`}>
-                    <Button variant="secondary">
+                    <Button
+                      variant="secondary"
+                      className="mr-3 transition-transform hover:scale-105"
+                    >
                       <Pencil />
-                      Edit
+                      EDIT
                     </Button>
                   </Link>
                   <ProductDeleteDialog

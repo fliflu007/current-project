@@ -56,7 +56,7 @@ export default function MovementHistoryTable({
   const end = Math.min(currentPage * perpage, totalMovements);
 
   return (
-    <div className="rounded-xl border bg-card shadow-sm w-full mt-3">
+    <div className="rounded-xl border bg-card shadow-sm w-full">
       <div className="font-medium px-5 py-3">Inventory Movements</div>
 
       <div className="bg-secondary px-5 py-3">

@@ -63,7 +63,7 @@ export default function ProductDeleteDialog({
     <Dialog>
       <DialogTrigger
         render={
-          <Button variant="destructive">
+          <Button variant="destructive" className="transition-transform hover:scale-105">
             <Trash />
             DELETE
           </Button>
