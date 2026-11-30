@@ -98,7 +98,7 @@ export default async function Page({ searchParams }: PageProps) {
 
   return (
     <div>
-      <div className="sticky top-22 z-50 bg-background shadow-sm">
+      <div className="sticky top-22 z-30 bg-background shadow-sm">
         <div className="container mx-auto">
           <ProductUtilityBar currentPage={page} lastPage={lastPage} />
         </div>
