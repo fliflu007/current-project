@@ -35,8 +35,9 @@ export default function ProductCard({
   }
 
   return (
-    <div onClick={sendToDetails}>
-      <Card className="w-full px-3 sm:px-6 py-3 flex flex-col min-[600px]:flex-row items-stretch min-[600px]:items-center justify-between gap-4 rounded-none min-[600px]:rounded-xl shadow-sm bg-gray-50">
+    <div onClick={sendToDetails} className="">
+      <Card className="w-full px-3 sm:px-6 py-3 flex flex-col min-[600px]:flex-row items-stretch min-[600px]:items-center justify-between gap-4 rounded-none min-[600px]:rounded-xl bg-gray-50 shadow-sm transition-shadow duration-200 hover:shadow-[0_8px_25px_rgba(0,0,0,0.30)]">
+        {" "}
         <div className="flex min-w-0 flex-row items-center gap-3 sm:gap-4">
           <ProductImageGallery product={product} />
 
@@ -60,7 +61,6 @@ export default function ProductCard({
             </CardDescription>
           </div>
         </div>
-
         <div className="flex flex-row items-center justify-between min-[600px]:justify-end gap-3 sm:gap-4 shrink-0">
           <p className="whitespace-nowrap text-sm font-medium">
             Stock: {product.quantity}

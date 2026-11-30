@@ -41,7 +41,7 @@ export default function ProductImageGallery({
           alt={product.name}
           fill
           sizes="80px"
-          className="object-cover"
+          className="object-cover transition-all duration-200 hover:border-gray-400 border border-transparent d hover:shadow-[4px_6px_12px_rgba(0,0,0,0.30)]"
         />
       </div>
 
