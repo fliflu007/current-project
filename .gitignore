@@ -11,3 +11,5 @@ app/playground/
 
 
 *.tsbuildinfo
+.vercel
+.env*
