@@ -12,8 +12,8 @@ export default function ProductUtilityBar({
   lastPage,
 }: ProductUtilityBarProps) {
   return (
-    <div className="container mx-auto grid grid-cols-1 items-center justify-items-center gap-3 sm:grid-cols-2 sm:justify-items-stretch py-3">
-      <div className="flex items-center gap-2">
+    <div className="container px-3 mx-auto grid grid-cols-1 items-center justify-items-start gap-3 py-3 sm:grid-cols-2 sm:justify-items-stretch sm:px-0">
+      <div className="flex items-center justify-between gap-2 sm:justify-start  w-full">
         <ProductSearch />
         <BarcodeScannerButton />
       </div>
