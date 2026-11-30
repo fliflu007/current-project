@@ -46,7 +46,7 @@ export default function ProductCard({
               <span className="text-xs font-normal text-muted-foreground">
                 Product Name:
               </span>
-              <span className="text-base font-semibold wrap-break-word">
+              <span className="line-clamp-2 min-h-12 text-base font-semibold wrap-break-word">
                 {product.name}
               </span>
             </CardTitle>
