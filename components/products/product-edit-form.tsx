@@ -27,12 +27,14 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { LoaderCircle } from "lucide-react";
 import { MAX_PRODUCT_IMAGES } from "@/constants/products";
+import { useRouter } from "next/navigation";
 
 export default function ProductEditForm({
   product,
 }: {
   product: ProductByIdResponse;
 }) {
+  const router = useRouter();
   // Normalize image data into an array ready for preview
   const normalizedImages = normalizeProductImages(product.images);
 
@@ -71,6 +73,10 @@ export default function ProductEditForm({
       }
 
       toast.success("Product successfully updated");
+
+      // go to to previews page
+      router.back();
+      router.refresh();
     } catch (error) {
       console.error("PATCH request failed:", error);
       setErrorApi("Something went wrong. Please try again.");
@@ -152,8 +158,7 @@ export default function ProductEditForm({
                   </p>
                 )}
               </Field>
-
-               <Field>
+              <Field>
                 <FieldLabel htmlFor="description">Details</FieldLabel>
                 <Textarea id="description" {...form.register("description")} />
                 {form.formState.errors.description && (
@@ -201,15 +206,15 @@ export default function ProductEditForm({
                   <AlertDescription>{errorApi}</AlertDescription>
                 </Alert>
               )}
-              {submitting && (
-                <div className="flex space-x-2 items-center">
-                  <LoaderCircle className="animate-spin " />
-                  <span> Saving... </span>
-                </div>
-              )}
               <Button className="py-5 font-bold" type="submit">
                 Save Changes
+                {submitting && (
+                  <div className="flex space-x-2 items-center">
+                    <LoaderCircle className="animate-spin " />
+                  </div>
+                )}
               </Button>
+
               <Button variant={"secondary"} type="button" onClick={resetForm}>
                 Reset Form
               </Button>
