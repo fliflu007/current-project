@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -46,7 +47,9 @@ export default function FullScreenCarousel({
 
   const activeImage = images[activeIndex];
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <div
       onClick={(e) => {
         e.stopPropagation();
@@ -55,7 +58,7 @@ export default function FullScreenCarousel({
           onClose();
         }
       }}
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/70 p-4"
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black/70 p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Product image gallery"
@@ -130,6 +133,7 @@ export default function FullScreenCarousel({
           </button>
         ))}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
