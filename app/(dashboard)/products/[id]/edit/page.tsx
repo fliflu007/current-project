@@ -45,8 +45,8 @@ export default async function Page({
   return (
     <div className="flex min-h-screen flex-col">
       <div>
-        <main className="flex flex-1 my-10 justify-center">
-          <div className="w-136 overflow-visible">
+        <main className="flex flex-1  justify-center">
+          <div className="max-w-xl w-full overflow-visible">
             <ProductEditForm product={product} />
           </div>
         </main>
