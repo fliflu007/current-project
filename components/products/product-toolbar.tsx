@@ -7,7 +7,6 @@ export default function ProductToolbar({
 }: {
   role: "admin" | "staff" | "viewer";
 }) {
-  console.log("in prodcut bar");
   return (
     <div className="container mx-auto flex justify-center">
       {role === "admin" && (
