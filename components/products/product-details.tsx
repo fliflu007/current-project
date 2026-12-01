@@ -97,28 +97,32 @@ export default function ProductDetails({
           <div className=" px-4 p-3 overflow-visible">
             <Carousel className="w-full overflow-visible">
               <CarouselContent className="overflow-visible">
-                {productDetail.images.map((image, index) => (
-                  <CarouselItem key={image.id} className="overflow-visible">
-                    <div className="p-1 overflow-visible">
-                      <Card className="transition-all duration-200 hover:scale-[1.02] relative hover:z-10">
-                        <CardContent className="p-2 ">
-                          <div
-                            className="relative aspect-square w-full cursor-pointer"
-                            onClick={handleImageClick}
-                          >
-                            <Image
-                              src={image.url}
-                              alt={`Product image ${index + 1}`}
-                              fill
-                              className="rounded-md object-contain"
-                              sizes="(max-width: 640px) 80vw, 300px"
-                            />
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </div>
-                  </CarouselItem>
-                ))}
+                {(() => {
+                  const primary = productDetail.images.filter((i) => i.isPrimary);
+                  const rest = productDetail.images.filter((i) => !i.isPrimary);
+                  return [...primary, ...rest].map((image, index) => (
+                    <CarouselItem key={image.id} className="overflow-visible">
+                      <div className="p-1 overflow-visible">
+                        <Card className="transition-all duration-200 hover:scale-[1.02] relative hover:z-10">
+                          <CardContent className="p-2 ">
+                            <div
+                              className="relative aspect-square w-full cursor-pointer"
+                              onClick={handleImageClick}
+                            >
+                              <Image
+                                src={image.url}
+                                alt={`Product image ${index + 1}`}
+                                fill
+                                className="rounded-md object-contain"
+                                sizes="(max-width: 640px) 80vw, 300px"
+                              />
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </CarouselItem>
+                  ));
+                })()}
               </CarouselContent>
 
               <div className="mt-2 flex justify-center gap-2">
