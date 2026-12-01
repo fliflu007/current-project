@@ -46,7 +46,7 @@ export default function ProductImageManager({
         setImages={setImages}
         setImageInputErrors={setImageInputErrors}
       />
-      <div>
+      <div className="mt-4">
         {imageInputErrors.map((error, index) => (
           <p key={index} className="text-red-500">
             {error}

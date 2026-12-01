@@ -192,7 +192,7 @@ export default function CreateProductForm() {
                       </p>
                     )}
                   </Field>
-                  <Field>
+                  <Field className="">
                     <FieldLabel htmlFor="image">Product image</FieldLabel>
                     <ProductImageManager
                       images={images}
@@ -208,22 +208,22 @@ export default function CreateProductForm() {
                       </Alert>
                     )}
                   </Field>
-                  <Field></Field>
-
-                  <Button
-                    className="py-5 font-bold"
-                    type="submit"
-                    disabled={isSubmitting}
-                  >
-                    {isSubmitting ? (
-                      <>
-                        Creating Product...
-                        <LoaderCircle className="animate-spin" />
-                      </>
-                    ) : (
-                      "Create Product"
-                    )}
-                  </Button>
+                  <Field>
+                    <Button
+                      className="py-5 font-bold"
+                      type="submit"
+                      disabled={isSubmitting}
+                    >
+                      {isSubmitting ? (
+                        <>
+                          Creating Product...
+                          <LoaderCircle className="animate-spin" />
+                        </>
+                      ) : (
+                        "Create Product"
+                      )}
+                    </Button>
+                  </Field>
                 </FieldGroup>
               </form>
             </CardContent>
