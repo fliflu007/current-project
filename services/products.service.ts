@@ -27,7 +27,7 @@ export async function insertProductDb(
     console.log("injecting happened no ERROR");
 
     return product;
-   } catch (error) {
+  } catch (error) {
     console.log("Error as productdata dB insertion");
     if (
       typeof error === "object" &&
@@ -145,7 +145,9 @@ export async function getProductImageData(productId: string) {
 
 export async function updateProductDetails(
   productId: string,
+
   data: PatchProductDataApi,
+  companyId: string,
 ) {
   if (data.barcode !== undefined) {
     (data as any).barcode = data.barcode?.trim() || null;
@@ -153,7 +155,7 @@ export async function updateProductDetails(
   const [updatedProducts] = await db
     .update(products)
     .set(data)
-    .where(eq(products.id, productId))
+    .where(and(eq(products.id, productId), eq(products.companyId, companyId)))
     .returning();
 
   if (!updatedProducts) {
@@ -236,10 +238,7 @@ export async function getProductByBarcode(barcode: string, companyId: string) {
     .select()
     .from(products)
     .where(
-      and(
-        eq(products.companyId, companyId),
-        eq(products.barcode, barcode),
-      ),
+      and(eq(products.companyId, companyId), eq(products.barcode, barcode)),
     )
     .limit(1);
 

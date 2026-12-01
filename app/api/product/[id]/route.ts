@@ -84,7 +84,7 @@ export async function PATCH(
 
     /////  A → UPDATE DATA
     if (cleanRequest.data && Object.keys(cleanRequest.data).length > 0) {
-      await updateProductDetails(id, cleanRequest.data);
+      await updateProductDetails(id, cleanRequest.data, companyId);
     }
     // ADD NEW IMAGE TO DB
     await addImagesToDB(
