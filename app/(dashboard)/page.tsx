@@ -98,7 +98,9 @@ export default async function Page({ searchParams }: PageProps) {
 
   return (
     <div>
-      <div className="sticky top-22 z-30 bg-background border-b border-gray-200">
+      <div
+        className={`sticky ${typedRole === "admin" ? "top-22" : "top-14"} z-30 bg-background border-b border-gray-200`}
+      >
         <div className="container mx-auto">
           <ProductUtilityBar currentPage={page} lastPage={lastPage} />
         </div>
