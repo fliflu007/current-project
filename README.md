@@ -1,128 +1,121 @@
 # Inventory Management System
 
-A full-stack inventory management application built with **Next.js, TypeScript, PostgreSQL, Drizzle ORM, Supabase, Zod, and Vitest**.
+A multi-tenant inventory management application built with Next.js, TypeScript, PostgreSQL, and Supabase.
 
-The goal of this project is to build a realistic inventory system with product management, authentication, company data isolation, role-based authorization, inventory movements, and image management.
+The application allows companies to manage products, track stock movements, and control access through role-based permissions.
 
-## 🚧 Current Progress
+## Tech Stack
 
-### Completed
+- **Frontend:** Next.js, React, TypeScript, Tailwind CSS
+- **Backend:** Next.js API Routes, Server Actions
+- **Database:** PostgreSQL, Drizzle ORM
+- **Authentication:** Supabase Auth
+- **Validation:** Zod
+- **Forms:** React Hook Form
+- **Image Storage:** Cloudinary
+- **Testing:** Vitest
+- **Package Manager:** pnpm
 
-- [x] PostgreSQL database setup
-- [x] Drizzle ORM configuration and migrations
-- [x] Product database schema (including optional barcode with per-company uniqueness)
-- [x] Product CRUD API (create, read, update, delete via Server Action)
-- [x] Zod request validation
-- [x] Product service layer
-- [x] API error handling
-- [x] Authentication with Supabase Auth
-- [x] Role-based authorization (admin/staff/viewer)
-- [x] Company/data isolation
-- [x] Inventory stock-in / stock-out
-- [x] Inventory movement history
-- [x] Product image management with Cloudinary
-- [x] Frontend dashboard and product management UI
-- [x] Barcode scanning and lookup (camera + manual entry)
-- [x] Automated tests with Vitest (60 passing) + Playwright (create flow)
+## Features
 
-### In Progress / Planned
+### Authentication and Authorization
 
-- [x] Production deployment
-- [ ] Additional E2E coverage (edit/delete/stock)
-
-## 🛠️ Tech Stack
-
-- **Next.js** — Application framework
-- **TypeScript** — Type safety
-- **PostgreSQL** — Database
-- **Drizzle ORM** — Database queries and schema
-- **Supabase** — PostgreSQL hosting and authentication
-- **Zod** — Request validation
-- **Vitest** — Automated testing
-- **Cloudinary** — Product image management
-- **Tailwind CSS** — UI styling
-
-## 🏗️ Architecture
-
-The application is structured around a separation between the API routes, validation, services, and database layer.
-
-```text
-Client
-  ↓
-Next.js API Route
-  ↓
-Zod Validation
-  ↓
-Service Layer
-  ↓
-Drizzle ORM
-  ↓
-PostgreSQL
-```
-
-Authentication and authorization are integrated into the API flow to ensure users can only access data belon their company and perform actions permitted by their assigned role.ging t
-
-## 📦 Planned Features
+- User registration and login
+- Supabase authentication
+- Role-based access control
+- Admin, staff, and viewer roles
+- Company-level data isolation
 
 ### Product Management
 
-- Create products
-- View products
-- Update products
-- Delete products
-- Product descriptions
-- Product quantities
+- Create, read, update, and delete products
+- Product validation
+- Product image uploads
 - Multiple product images
-- Optional barcode (per-company unique)
+- Primary image selection
+- Product search and pagination
 
 ### Inventory Management
 
-- Stock in
-- Stock out
-- Inventory movement history
-- Movement comments/reasons
+- Add stock (IN)
+- Remove stock (OUT)
+- Track inventory movements
+- View product movement history
+- Validate stock movement quantities
 
-### Authentication & Authorization
+### Additional Features
 
-- User registration and login
-- Protected routes
-- Company-based data isolation
-- Roles:
-  - Admin
-  - Staff
-  - Viewer
+- Dashboard interface
+- Barcode scanning and manual barcode lookup
 
-## 🧪 Testing
+## Architecture
 
-Automated tests use Vitest with mocked database dependencies.
+The application separates request handling, validation, business logic, and database operations.
 
-Tests cover:
+### API Request Flow
 
-Successful API operations
+Client  
+→ Next.js API Route  
+→ Authentication and Authorization  
+→ Zod Validation  
+→ Service Layer  
+→ Drizzle ORM  
+→ PostgreSQL
 
-Validation failures
+Server Actions are also used for operations such as product deletion.
 
-Not-found cases
+### Security
 
-Unexpected errors
+- Authentication is verified on the server.
+- User roles determine which operations are permitted.
+- Company ownership is obtained from the authenticated user's profile, not trusted from client input.
+- Database queries are scoped to the user's company.
+- Incoming data is validated using Zod before processing.
 
-Manual testing has also been performed across the application's main features, including product CRUD, authentication, image management, and inventory stock IN/OUT operations.
+## Testing
 
-No Playwright E2E tests or real database integration tests are currently included.
+The project uses Vitest for automated unit and API testing.
 
-Run automated tests:
+**Current test results: 60 passing tests across 6 test files.**
 
+Coverage includes:
+
+- Product creation validation and API behavior
+- Product update validation and API behavior
+- Product deletion through a Server Action
+- Stock IN/OUT API behavior
+- Authentication and authorization scenarios
+- Registration API behavior
+
+Database dependencies are mocked in automated tests. Real database integration tests have not yet been implemented.
+
+Manual testing has also been performed on the main application workflows.
+
+End-to-end testing with Playwright is not currently implemented.
+
+Run the test suite:
+
+```bash
 pnpm test
+```
 
-## ⚙️ Local Setup
+## Local Setup
 
-Create these local files:
+### Requirements
 
-- `.env.example` — template containing the required environment variables. Safe to commit.
-- `.env.local` — Next.js environment variables. Do not commit.
-- `.env` — environment variables used by the Drizzle CLI. Do not commit.
+- Node.js
+- pnpm
+- Supabase project
+- Cloudinary account
 
-Use `.env.example` as the reference for the required variables.
+### Installation
+
+Clone the repository:
+
+```bash
+git clone <repository-url>
+cd <project-folder>
+```
 
 Install dependencies:
 
@@ -130,18 +123,45 @@ Install dependencies:
 pnpm install
 ```
 
-Run the development server:
+Create your local environment file using `.env.example` as a reference:
+
+```bash
+cp .env.example .env.local
+```
+
+Configure the required environment variables.
+
+The project uses two PostgreSQL connection variables:
+
+- `DIRECT_URL`: Used by Drizzle configuration and database migration scripts.
+- `DATABASE_URL`: Used for the application runtime database connection.
+
+Supabase credentials are required for authentication, and Cloudinary credentials are required for product image uploads.
+
+Start the development server:
 
 ```bash
 pnpm dev
 ```
 
-Run tests:
+Open [http://localhost:3000](http://localhost:3000).
 
-```bash
-pnpm test
-```
+## Screenshots
 
-## 🎯 Project Goal
+### Dashboard
 
-This project is being developed as a production-style portfolio application, with an emphasis on **API architecture, database design, validation, authentication, authorization, testing, and real-world business rules** rather than only building a visual interface.
+![Dashboard](./docs-final/images/dashboard.png)
+
+### Product Details
+
+![Product Details](./docs-final/images/details.png)
+
+### Create Product
+
+![Create Product](./docs-final/images/create.png)
+
+## Deployment
+
+**Live application:** <!-- TODO: Add your Vercel deployment URL. -->
+
+**Source code:** <!-- TODO: Add your GitHub repository URL. -->
